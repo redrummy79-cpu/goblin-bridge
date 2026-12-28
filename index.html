@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="description" content="Sneak across a moonlit stone bridge past a gold-eating goblin." />
+    <meta property="og:title" content="Goblin Bridge" />
+    <meta property="og:image" content="./og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Goblin Bridge</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b1020'/%3E%3Cpath d='M8 40c10-16 38-16 48 0' fill='none' stroke='%23c9b48a' stroke-width='5'/%3E%3Ccircle cx='32' cy='22' r='6' fill='%23f0c14a'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-WME4Erv8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BuGgWB6Q.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Goblin Bridge game view"></canvas>
+      <div id="loading">Loading the bridge…</div>
+
+      <div id="title-screen" class="screen">
+        <div class="title-card">
+          <p class="eyebrow">A moonlit crossing</p>
+          <h1>Goblin Bridge</h1>
+          <p class="lede">
+            Slip past the goblin and reach the lantern arch on the far side.
+            Crouch behind the wreckage, edge along the outer ledges, or toss a coin to send him scrambling.
+          </p>
+          <button id="play-btn" class="primary-btn" type="button">Play</button>
+          <div class="controls-overview">
+            <div>
+              <strong>Move</strong>
+              <span>WASD, arrows, left stick, or the thumbstick</span>
+            </div>
+            <div>
+              <strong>Sneak</strong>
+              <span>Shift, C, Circle, or the Sneak button</span>
+            </div>
+            <div>
+              <strong>Toss coin</strong>
+              <span>E, Space, Square, or Toss Coin</span>
+            </div>
+            <div>
+              <strong>Look</strong>
+              <span>Drag, Q / R, or the right stick</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="hud" class="hud hidden" aria-live="polite">
+        <div class="hud-top">
+          <div id="stealth-pill" class="pill stealth hidden-state">
+            <span class="eye" aria-hidden="true"></span>
+            <span id="stealth-label">Hidden</span>
+          </div>
+          <div class="pill coins-pill">
+            <span class="coin-dot" aria-hidden="true"></span>
+            <span id="coin-count">3</span>
+          </div>
+          <div class="hud-actions">
+            <button id="mute-btn" class="icon-btn" type="button" aria-pressed="false">Sound on</button>
+            <button id="restart-btn" class="icon-btn" type="button">Restart</button>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Bridge</span>
+            <span id="progress-text">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div id="hint-line" class="hint-line">Crouch to sneak. Toss gold when he looks away.</div>
+        <div id="gamepad-badge" class="gamepad-badge hidden">Controller connected</div>
+      </div>
+
+      <div id="touch-controls" class="touch-controls hidden">
+        <div id="stick-zone" class="stick-zone">
+          <div id="stick-base" class="stick-base">
+            <div id="stick-knob" class="stick-knob"></div>
+          </div>
+        </div>
+        <div class="touch-actions">
+          <button id="sneak-btn" class="touch-btn sneak" type="button">Sneak</button>
+          <button id="toss-btn" class="touch-btn toss" type="button">Toss Coin</button>
+        </div>
+      </div>
+
+      <div id="riddle-screen" class="screen hidden">
+        <div class="riddle-card">
+          <p class="eyebrow">The goblin blocks the way</p>
+          <h2>Answer my riddle, traveler!</h2>
+          <p id="riddle-text" class="riddle-text"></p>
+          <div id="riddle-options" class="riddle-options"></div>
+          <p class="riddle-help">Tap an answer, press 1–4, or use the stick and Cross.</p>
+        </div>
+      </div>
+
+      <div id="end-screen" class="screen hidden">
+        <div class="end-card">
+          <p id="end-eyebrow" class="eyebrow"></p>
+          <h2 id="end-title"></h2>
+          <p id="end-body" class="lede"></p>
+          <dl id="end-stats" class="end-stats"></dl>
+          <button id="again-btn" class="primary-btn" type="button">Play Again</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
